@@ -2798,6 +2798,7 @@ GameObject:
   - component: {fileID: 138291988645187590}
   - component: {fileID: 7918533034220454181}
   - component: {fileID: 1218752172522643437}
+  - component: {fileID: 1455883826234318986}
   m_Layer: 9
   m_Name: Enemy
   m_TagString: Enemy
@@ -2885,7 +2886,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 38a9ff2e418da5548850fa3744a05e62, type: 2}
   - {fileID: 11400000, guid: f90ca2acb2eae6d46bb2bda840bf75c6, type: 2}
   - {fileID: 11400000, guid: 6242ed8fdef24d44598354f224d57c7e, type: 2}
-  _thinkRatio: 0.5
+  - {fileID: 11400000, guid: a9381a3e875ad494cb5ca3eff70d1564, type: 2}
+  _thinkRatio: 0.3
+  _debugger: {fileID: 1455883826234318986}
 --- !u!114 &3606067882717020303
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2900,9 +2903,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Enemy.AISensors
   _distance: 30
   _angle: 60
-  _meshColor: {r: 1, g: 0, b: 0.047468662, a: 0.07058824}
-  _visionConeResolution: 120
   _meshMaterial: {fileID: 2100000, guid: 7f616520c51f2344992494664b411098, type: 2}
+  _visionConeResolution: 100
   _obstructingVisionLayerMask:
     serializedVersion: 2
     m_Bits: 8192
@@ -3128,6 +3130,22 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &1455883826234318986
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8613093775178724542}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00ae4a4f2c4282e4ea9aaec9053a84c7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UtilityDebugger
+  _canvas: {fileID: 0}
+  _panel: {fileID: 0}
+  _brain: {fileID: 1441372879276548621}
+  _canvasInfo: {fileID: 5511774873691503036, guid: 5260dcaeb7928ad4cb4479f695424c25, type: 3}
 --- !u!1 &8946430072972900565
 GameObject:
   m_ObjectHideFlags: 0

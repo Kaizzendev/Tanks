@@ -1,18 +1,20 @@
 ﻿using System;
 using System.Collections.Generic;
 using Enemy.UtilityAI.Actions;
+using TMPro;
 using UnityEngine;
+using UtilityDebug;
 
 namespace Enemy.UtilityAI
 {
     public class UtilitySystemBrain: MonoBehaviour
     {
-        [SerializeField] private List<UtilitySystemAction> _actions;
+        [SerializeField] internal List<UtilitySystemAction> _actions;
         private AIContext _context = new AIContext();
 
         private float score = 0f;
         
-        private Dictionary<string, float> _actionScore = new Dictionary<string, float>();
+        internal Dictionary<string, float> _actionScore = new Dictionary<string, float>();
 
         private float _thinkTimer;
         [SerializeField] private float _thinkRatio = 5f;
@@ -22,6 +24,7 @@ namespace Enemy.UtilityAI
         private EnemyStats _enemyStats;
         
         private UtilitySystemAction bestAction = null;
+        
         private void Awake()
         {
             _enemyController = GetComponent<EnemyController>();
@@ -46,7 +49,8 @@ namespace Enemy.UtilityAI
             {
                 ExecuteCurrentAction();
             }
-            
+
+            EnemyEvents.OnBrainUpdated?.Invoke();
         }
 
         private void ExecuteCurrentAction()
@@ -82,8 +86,14 @@ namespace Enemy.UtilityAI
                     bestScore = score;
                     bestAction = action;
                 }
+                // DebugLog($"{action.name} score: {score}");
             }
-            Debug.Log($"La mejor accion es: {bestAction} con una puntuacion de {bestScore}");
+            // DebugLog($"La mejor accion es: {bestAction} con una puntuacion de {bestScore}");
+        }
+
+        private void DebugLog(string s)
+        {
+            Debug.Log(s);
         }
 
         private void LoadDictionary(string actionName, float score)
@@ -97,5 +107,11 @@ namespace Enemy.UtilityAI
                 _actionScore[actionName] = score;
             }
         }
+
+        private void OnMouseDown()
+        {
+            EnemyEvents.OnEnemySelected?.Invoke(this);
+        }
+        
     }
 }

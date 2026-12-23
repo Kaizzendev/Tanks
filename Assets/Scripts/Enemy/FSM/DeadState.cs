@@ -24,7 +24,7 @@ namespace Enemy
 
         public override void Update()
         {
-            base.Update();
+            base.Update(); 
         }
 
         public override void Exit()
