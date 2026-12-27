@@ -15,10 +15,13 @@ namespace Enemy.UtilityAI.Evaluations
                     value = context.isPlayerVisible;
                     break;
                 case BooleanType.Reloading:
-                    value = context.isReloading;
+                    value = !context.isReloading;
                     break;
                 case BooleanType.NearShoots:
                     value = context.isNearShoots;
+                    break;
+                case BooleanType.PlayerInFireRange:
+                    value = context.isPlayerInFireRange;
                     break;
             }
 
@@ -30,6 +33,7 @@ namespace Enemy.UtilityAI.Evaluations
     {
         PlayerVisible,
         Reloading,
-        NearShoots
+        NearShoots,
+        PlayerInFireRange
     }
 }

@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2ed55c6eaffe4c0387c7b92ff9878044, type: 3}
   m_Name: PlayerVisibleEvaluation
   m_EditorClassIdentifier: Assembly-CSharp::Enemy.UtilityAI.Evaluations.UtilitySystemEvaluationBoolean
-  weight: 1
+  weight: 0.3
   _booleanType: 0

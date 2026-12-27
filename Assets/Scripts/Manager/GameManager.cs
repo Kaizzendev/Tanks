@@ -52,6 +52,14 @@ namespace Manager
         
         private void HandleWaveCleared()
         {
+            
+            /*
+             * TODO: Efecto final de ronda
+             * 1. Esperar x segundos
+             * 2. SFX final de ronda
+             * 3. Letras "Wave clear"
+             */
+            
             ChangeState(GameState.Reward);
         }
         

@@ -18,6 +18,7 @@ namespace Enemy
         [SerializeField] internal float fireTimer;
         [SerializeField] internal float fireRate = 2;
         [SerializeField] internal float fireRange = 25f;
+        [SerializeField] internal bool isReloading;
         
         [Header("Movement Stats")]
         [SerializeField] internal float maxMoveSpeed = 14f;
@@ -34,6 +35,8 @@ namespace Enemy
         [Header("Sensors")] 
         [SerializeField] internal bool isPlayerVisible;
         [SerializeField] internal float detectionRange = 40f;
+        [SerializeField] internal bool isNearDanger;
+        [SerializeField] internal bool isPlayerInFireRange;
         
         [Header("Invulnerability")]
         [SerializeField] internal float _invulnerabilityDuration;

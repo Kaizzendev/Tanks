@@ -17,6 +17,10 @@ namespace Enemy
         [Header("Layer Mask")]
         [SerializeField] private LayerMask _obstructingVisionLayerMask;
         [SerializeField] private LayerMask _playerLayerMask;
+        [SerializeField] private LayerMask _missileLayerMask;
+        
+        [Header("Danger sensor")]
+        [SerializeField] private float _dangerRadius = 10f;
 
         private MeshFilter _meshFilter;
         private Mesh _visionConeMesh;
@@ -53,6 +57,8 @@ namespace Enemy
             DrawVisionCone();
             _enemyStats.isPlayerVisible = CheckVisionCone();
             _isPlayerInDetectionRange = CheckPlayerInDetectionRange();
+            _enemyStats.isNearDanger = CheckNearDanger();
+            _enemyStats.isPlayerInFireRange = CheckFireRange();
         }
 
         private void FixedUpdate()
@@ -166,8 +172,33 @@ namespace Enemy
             return isPLayerVisible;
 
         }
+
+        private bool CheckFireRange()
+        {
+            if (_enemyController._player == null)
+            {
+                return false;
+            }
+
+            if (Vector2.Distance(_enemyController._player.position, transform.position) < _enemyStats.fireRange)
+            {
+                return true;
+            }
+
+            return false;
+        }
         
         //TODO: Hearing radius and checks
+
+        private bool CheckNearDanger()
+        {
+            if (Physics.OverlapSphere(transform.position, _dangerRadius, _missileLayerMask).Length > 0) // If there are near missiles
+            {
+                return true;
+            }
+            
+            return false;
+        }
 
         private void DrawVisionCone() 
         {
@@ -211,8 +242,5 @@ namespace Enemy
             _visionConeMesh.triangles = triangles;
             _meshFilter.mesh = _visionConeMesh;
         }
-        
-        
-        
     }
 }

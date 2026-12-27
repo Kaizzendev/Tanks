@@ -10,7 +10,7 @@ namespace Enemy.UtilityAI
     public class UtilitySystemBrain: MonoBehaviour
     {
         [SerializeField] internal List<UtilitySystemAction> _actions;
-        private AIContext _context = new AIContext();
+        internal AIContext _context = new AIContext();
 
         private float score = 0f;
         
@@ -70,6 +70,10 @@ namespace Enemy.UtilityAI
             _context.currentHealth = _enemyStats.currentHealth;
             _context.distanceToPlayer = _enemyController.distance;
             _context.isPlayerVisible = _enemyStats.isPlayerVisible;
+            _context.isReloading = _enemyStats.isReloading;
+            _context.isNearShoots = _enemyStats.isNearDanger;
+            _context.isPlayerInFireRange = _enemyStats.isPlayerInFireRange;
+            _context.detectionRange = _enemyStats.detectionRange;
         }   
 
         private void Act()

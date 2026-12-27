@@ -58,11 +58,15 @@ namespace UtilityDebug
             {
                 return;
             }
-            
             UpdateUIInfo();
             UpdateBestAction();
-            
+            UpdateContextInfo();
         }
+
+        private void UpdateContextInfo()
+            {
+                Debug.Log($"{_brain._context.ToString()}");
+            }
 
 
         private void UpdateUIInfo()

@@ -29,8 +29,10 @@ namespace Enemy
         private void Shoot()
         {
             _enemyStats.fireTimer += Time.deltaTime;
+            _enemyStats.isReloading = true;
             if (_enemyStats.fireTimer >= _enemyStats.fireRate)
             {
+                _enemyStats.isReloading = false;
                 _enemyStats.fireTimer = 0;
                 Vector3 direction = _enemyStats.firePoint.position - _enemyStats.turret.transform.position;
                 GameObject missilePrefab = Instantiate(_enemyStats.missile, _enemyStats.firePoint.position, _enemyStats.firePoint.rotation);
