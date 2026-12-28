@@ -20,14 +20,7 @@ namespace Enemy
             _stats.navMeshAgent.velocity = Vector3.zero;
             _stats.navMeshAgent.isStopped = true;
             _enemy.enabled = false;
-            /*
-             * TODO: Muerte
-             * 1. Espera 2 segundos
-             * 2. Efecto explotar (VFX, SFX)
-             * 3. Tanque desaparece
-             * 4. Spawnea engranajes
-             */
-            
+            _enemy.gameObject.SetActive(false);
         }
 
         public override void Update()

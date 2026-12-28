@@ -2799,6 +2799,7 @@ GameObject:
   - component: {fileID: 7918533034220454181}
   - component: {fileID: 1218752172522643437}
   - component: {fileID: 1455883826234318986}
+  - component: {fileID: 1976150732247460772}
   m_Layer: 9
   m_Name: Enemy
   m_TagString: Enemy
@@ -2888,7 +2889,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 6242ed8fdef24d44598354f224d57c7e, type: 2}
   - {fileID: 11400000, guid: a9381a3e875ad494cb5ca3eff70d1564, type: 2}
   _thinkRatio: 0.3
-  _debugger: {fileID: 1455883826234318986}
 --- !u!114 &3606067882717020303
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2911,6 +2911,10 @@ MonoBehaviour:
   _playerLayerMask:
     serializedVersion: 2
     m_Bits: 128
+  _missileLayerMask:
+    serializedVersion: 2
+    m_Bits: 0
+  _dangerRadius: 10
   _enemyStats: {fileID: 138291988645187590}
   _enemyController: {fileID: 932498552820298617}
 --- !u!114 &932498552820298617
@@ -2932,6 +2936,7 @@ MonoBehaviour:
   _stats: {fileID: 138291988645187590}
   _mainMaterial: {fileID: 2100000, guid: 7fcc0657987e89c4ea11c9347522df01, type: 2}
   explosion: {fileID: 5864781356994049933, guid: d9c4ee827d3fa7849b61fb6e3f59fd93, type: 3}
+  _deathEffect: {fileID: 1976150732247460772}
   _movingSound: {fileID: 1218752172522643437}
   _explosionSound: {fileID: 8300000, guid: f6c4c49b01a4b534cb4995d0468292c5, type: 3}
 --- !u!114 &1574133704334818736
@@ -2993,6 +2998,7 @@ MonoBehaviour:
   fireTimer: 0
   fireRate: 2
   fireRange: 25
+  isReloading: 0
   maxMoveSpeed: 10
   moveSpeed: 6
   turretRotationSpeed: 1
@@ -3003,6 +3009,8 @@ MonoBehaviour:
   waitTimeAtPoint: 1
   isPlayerVisible: 0
   detectionRange: 40
+  isNearDanger: 0
+  isPlayerInFireRange: 0
   _invulnerabilityDuration: 1
   turret: {fileID: 5021297792936054801}
   firePoint: {fileID: 5460709649325387512}
@@ -3142,10 +3150,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00ae4a4f2c4282e4ea9aaec9053a84c7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UtilityDebugger
-  _canvas: {fileID: 0}
-  _panel: {fileID: 0}
-  _brain: {fileID: 1441372879276548621}
-  _canvasInfo: {fileID: 5511774873691503036, guid: 5260dcaeb7928ad4cb4479f695424c25, type: 3}
+  _canvasInfo: {fileID: 0}
+  _isDebug: 0
+--- !u!114 &1976150732247460772
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8613093775178724542}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d6c74cb4f1c53e47a676f9fb3933c71, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Enemy.EnemyDeathEffect
+  _gearPrefab: {fileID: 3992282274379129086, guid: af083618832bd744e9417eda2e00cea4, type: 3}
+  _gearCount: 10
+  _explosionForce: 3
+  _upwardForce: 5
+  _spawnRadius: 0.5
 --- !u!1 &8946430072972900565
 GameObject:
   m_ObjectHideFlags: 0

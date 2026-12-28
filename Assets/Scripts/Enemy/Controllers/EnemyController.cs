@@ -24,6 +24,7 @@ namespace Enemy
         [Header("References")] [SerializeField]
         private Material _mainMaterial;
         public GameObject explosion;
+        [SerializeField] private EnemyDeathEffect  _deathEffect;
         
         [Header("Sounds")]
         [SerializeField] internal AudioSource _movingSound;
@@ -173,16 +174,28 @@ namespace Enemy
             }
             
         }
+        
+        /*
+         * TODO: Muerte
+         * 1. Espera 2 segundos
+         * 2. Efecto explotar (VFX, SFX)
+         * 3. Tanque desaparece
+         * 4. Spawnea engranajes
+         */
 
         private void Die()
         {
             AssignColor();
             Instantiate(explosion, transform.position, Quaternion.identity);
-            
             EnemyEvents.OnEnemyDied?.Invoke();
+            AudioManager.Instance.PlayOneShot2D(_explosionSound);
+            
+            _deathEffect.Play(transform.position);
+            
             _fsm.ChangeState<DeadState>();
             
-            AudioManager.Instance.PlayOneShot2D(_explosionSound);
+            Destroy(gameObject, 2f);
+            
         }
 
         private void AssignColor()
